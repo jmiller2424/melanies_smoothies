@@ -20,8 +20,7 @@ st.write('The name on your smoothie will be: ', name_on_order)
 #st.write('Your favorite fruit is', option)
 
 cnx = st.connection("snowflake")
-session = cnx.session()
-my_dataframe = session.query("select FRUIT_NAME from smoothies.public.fruit_options")
+my_dataframe = cnx.query("select FRUIT_NAME from smoothies.public.fruit_options")
 #st.dataframe(data=my_dataframe, use_container_width=True)
 
 ingredients_list = st.multiselect(
